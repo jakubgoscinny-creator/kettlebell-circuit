@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kettlebell Circuit 12kg | Full Body Burn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+  :root{
+    --bg:#0a0a0c;
+    --surface:#131317;
+    --surface-raised:#1a1a21;
+    --border:#25252e;
+    --text:#e8e6e3;
+    --text-dim:#7a7880;
+    --accent:#ff4d00;
+    --accent-glow:#ff4d0033;
+    --green:#22c55e;
+    --yellow:#facc15;
+    --blue:#3b82f6;
+    --card-radius:16px;
+  }
+
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Barlow',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  /* ── HERO ── */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:2rem;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%,#ff4d0018 0%,transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%,#3b82f610 0%,transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%,#0d0d11 100%);
+    z-index:0;
+  }
+  .hero>*{position:relative;z-index:1}
+
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.4rem 1rem;
+    border:1px solid var(--accent);
+    border-radius:100px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:600;font-size:.85rem;
+    color:var(--accent);
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin-bottom:1.5rem;
+    animation:fadeDown .8s ease both;
+  }
+  .hero-badge .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    animation:pulse 2s infinite;
+  }
+
+  h1{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3.5rem,10vw,8rem);
+    line-height:.9;
+    letter-spacing:-.02em;
+    color:#fff;
+    animation:fadeDown .8s .15s ease both;
+  }
+  h1 span{
+    display:block;
+    background:linear-gradient(135deg,var(--accent),#ff8c00);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+  }
+  .hero-sub{
+    margin-top:1.2rem;
+    font-size:1.15rem;
+    color:var(--text-dim);
+    max-width:500px;
+    animation:fadeDown .8s .3s ease both;
+  }
+
+  .hero-stats{
+    display:flex;gap:2rem;
+    margin-top:2.5rem;
+    animation:fadeDown .8s .45s ease both;
+  }
+  .hero-stat{text-align:center}
+  .hero-stat .val{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2.2rem;color:#fff;
+    line-height:1;
+  }
+  .hero-stat .val em{font-style:normal;color:var(--accent)}
+  .hero-stat .lbl{
+    font-size:.75rem;color:var(--text-dim);
+    text-transform:uppercase;letter-spacing:.1em;
+    margin-top:.2rem;
+  }
+
+  .scroll-cue{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    color:var(--text-dim);font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;
+    animation:bounce 2s infinite 1.5s;
+  }
+  .scroll-cue svg{width:20px;height:20px;stroke:var(--text-dim);fill:none;stroke-width:2}
+
+  /* ── SECTION COMMON ── */
+  section{padding:4rem 1.5rem}
+  .container{max-width:1100px;margin:0 auto}
+  .section-label{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.8rem;
+    text-transform:uppercase;letter-spacing:.15em;
+    color:var(--accent);
+    margin-bottom:.5rem;
+  }
+  .section-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(2rem,5vw,3.2rem);
+    color:#fff;line-height:1;
+    margin-bottom:.5rem;
+  }
+  .section-desc{color:var(--text-dim);max-width:600px;margin-bottom:2.5rem}
+
+  /* ── WARMUP / COOLDOWN ── */
+  .phase-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+    gap:1rem;
+  }
+  .phase-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--card-radius);
+    overflow:hidden;
+    transition:border-color .3s,transform .3s;
+  }
+  .phase-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .phase-card .phase-gif{
+    width:100%;height:160px;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.85) contrast(1.05);
+  }
+  .phase-card .phase-body{padding:1rem 1.25rem}
+  .phase-card .time{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.75rem;
+    color:var(--accent);text-transform:uppercase;letter-spacing:.1em;
+    margin-bottom:.3rem;
+  }
+  .phase-card .name{font-weight:600;font-size:1.05rem;color:#fff}
+  .phase-card .desc{font-size:.85rem;color:var(--text-dim);margin-top:.3rem}
+
+  /* ── CIRCUIT TIMING BAR ── */
+  .timing-bar{
+    display:flex;flex-wrap:wrap;gap:1rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--card-radius);
+    padding:1.25rem 1.75rem;
+    margin-bottom:2.5rem;
+  }
+  .timing-item{display:flex;align-items:center;gap:.5rem}
+  .timing-dot{
+    width:10px;height:10px;border-radius:50%;
+    flex-shrink:0;
+  }
+  .timing-dot.work{background:var(--accent)}
+  .timing-dot.rest{background:var(--green)}
+  .timing-dot.round{background:var(--yellow)}
+  .timing-dot.rounds{background:var(--blue)}
+  .timing-item .t-label{font-size:.85rem;color:var(--text-dim)}
+  .timing-item .t-value{font-weight:700;color:#fff;font-size:.95rem}
+
+  /* ── EXERCISE CARDS ── */
+  .exercise-list{display:flex;flex-direction:column;gap:1.5rem}
+
+  .ex-card{
+    display:grid;
+    grid-template-columns:200px 1fr;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--card-radius);
+    overflow:hidden;
+    transition:border-color .3s,box-shadow .3s;
+  }
+  .ex-card:hover{
+    border-color:var(--accent);
+    box-shadow:0 8px 32px #ff4d0012;
+  }
+
+  .ex-media{
+    position:relative;
+    background:#000;
+    overflow:hidden;
+    min-height:200px;
+  }
+  .ex-media img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(.85) contrast(1.05);
+    transition:transform .4s;
+  }
+  .ex-card:hover .ex-media img{transform:scale(1.05)}
+
+  .ex-number{
+    position:absolute;top:.75rem;left:.75rem;
+    width:32px;height:32px;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--accent);
+    border-radius:8px;
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.1rem;color:#fff;
+    z-index:2;
+  }
+
+  .ex-body{padding:1.5rem 1.75rem;display:flex;flex-direction:column;gap:.75rem}
+
+  .ex-header{display:flex;align-items:start;justify-content:space-between;gap:1rem}
+  .ex-name{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.35rem;
+    color:#fff;text-transform:uppercase;
+    letter-spacing:.02em;line-height:1.15;
+  }
+  .ex-time-badge{
+    flex-shrink:0;
+    padding:.3rem .7rem;
+    border-radius:8px;
+    background:var(--accent);
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.85rem;
+    color:#fff;white-space:nowrap;
+  }
+
+  .ex-muscles{display:flex;flex-wrap:wrap;gap:.4rem}
+  .muscle-tag{
+    padding:.2rem .6rem;
+    border-radius:6px;
+    background:var(--surface-raised);
+    border:1px solid var(--border);
+    font-size:.75rem;font-weight:600;
+    color:var(--text-dim);
+    text-transform:uppercase;letter-spacing:.05em;
+  }
+
+  .ex-tip{
+    position:relative;
+    padding:.75rem 1rem;
+    background:var(--surface-raised);
+    border-left:3px solid var(--accent);
+    border-radius:0 8px 8px 0;
+    font-size:.85rem;
+    color:var(--text);
+    line-height:1.5;
+  }
+  .ex-tip::before{
+    content:'💡';
+    margin-right:.4rem;
+  }
+
+  /* ── SUMMARY FOOTER ── */
+  .summary{
+    background:linear-gradient(135deg,#14141a 0%,#1a1520 100%);
+    border-top:1px solid var(--border);
+  }
+  .summary-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:1.5rem;
+  }
+  .summary-card{
+    text-align:center;
+    padding:2rem 1rem;
+    border-radius:var(--card-radius);
+    background:var(--surface);
+    border:1px solid var(--border);
+  }
+  .summary-card .icon{font-size:2rem;margin-bottom:.5rem}
+  .summary-card .s-val{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:2rem;color:#fff;line-height:1;
+  }
+  .summary-card .s-label{
+    font-size:.8rem;color:var(--text-dim);
+    text-transform:uppercase;letter-spacing:.1em;
+    margin-top:.3rem;
+  }
+
+  /* ── PROGRESSION ── */
+  .progression{
+    margin-top:2rem;
+    padding:1.5rem 1.75rem;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--card-radius);
+  }
+  .progression h3{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:1.1rem;
+    color:#fff;text-transform:uppercase;
+    letter-spacing:.05em;margin-bottom:1rem;
+  }
+  .prog-step{
+    display:flex;align-items:center;gap:1rem;
+    padding:.6rem 0;
+    border-bottom:1px solid var(--border);
+  }
+  .prog-step:last-child{border-bottom:0}
+  .prog-week{
+    font-family:'Barlow Condensed',sans-serif;
+    font-weight:700;font-size:.8rem;
+    color:var(--accent);text-transform:uppercase;
+    letter-spacing:.08em;min-width:90px;
+  }
+  .prog-desc{font-size:.9rem;color:var(--text-dim)}
+
+  /* ── FOOTER ── */
+  footer{
+    text-align:center;
+    padding:2rem;
+    font-size:.8rem;
+    color:var(--text-dim);
+    border-top:1px solid var(--border);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown{
+    from{opacity:0;transform:translateY(-20px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;transform:scale(1)}
+    50%{opacity:.4;transform:scale(.8)}
+  }
+  @keyframes bounce{
+    0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}
+    40%{transform:translateX(-50%) translateY(-8px)}
+    60%{transform:translateX(-50%) translateY(-4px)}
+  }
+
+  /* scroll-triggered fade-in */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:700px){
+    .ex-card{grid-template-columns:1fr}
+    .ex-media{min-height:220px}
+    .hero-stats{gap:1.2rem}
+    .hero-stat .val{font-size:1.6rem}
+    .timing-bar{flex-direction:column;gap:.6rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Full Body Circuit</div>
+  <h1>KETTLEBELL<span>CIRCUIT 12KG</span></h1>
+  <p class="hero-sub">Intensywny trening całego ciała z jednym kettlebell. Maksymalne spalanie kalorii w 35 minut.</p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="val">~<em>35</em> min</div>
+      <div class="lbl">Czas treningu</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val"><em>400</em>–550</div>
+      <div class="lbl">Kalorie (kcal)</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val"><em>5</em> rund</div>
+      <div class="lbl">Circuit</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val"><em>12</em> kg</div>
+      <div class="lbl">Kettlebell</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    Przewiń w dół
+  </div>
+</section>
+
+<!-- ═══════ ROZGRZEWKA ═══════ -->
+<section id="warmup">
+  <div class="container reveal">
+    <div class="section-label">Faza 1</div>
+    <div class="section-title">Rozgrzewka</div>
+    <p class="section-desc">5 minut przygotowania ciała — mobilność stawów, aktywacja mięśni, stopniowe podnoszenie tętna.</p>
+
+    <div class="phase-grid">
+      <div class="phase-card">
+        <img class="phase-gif" src="https://media0.giphy.com/media/fl5pi4DVBAbEIICGxt/giphy.gif" alt="Kettlebell Halo" loading="lazy">
+        <div class="phase-body">
+          <div class="time">30s / stronę</div>
+          <div class="name">Halos</div>
+          <div class="desc">Kettlebell wokół głowy — mobilność barków i rozgrzewka górnej części ciała.</div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <img class="phase-gif" src="https://media0.giphy.com/media/3oKIPvcdnW1xs9m5IA/giphy.gif" alt="Goblet Squat" loading="lazy">
+        <div class="phase-body">
+          <div class="time">1 minuta</div>
+          <div class="name">Goblet Squat z pauzą</div>
+          <div class="desc">Zatrzymaj się na 2-3 sekundy na dole. Aktywacja nóg i bioder.</div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <img class="phase-gif" src="https://media1.tenor.com/m/9xKmllSaXv8AAAAC/deadlift-kettlebell.gif" alt="Kettlebell Deadlift" loading="lazy">
+        <div class="phase-body">
+          <div class="time">1 minuta</div>
+          <div class="name">Kettlebell Deadlift</div>
+          <div class="desc">Kontrolowany ruch — rozgrzewka tylnego łańcucha i dolnych pleców.</div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <img class="phase-gif" src="https://media4.giphy.com/media/KFbeRdU6rtlsTyJ7va/giphy.gif" alt="Lekkie swingi" loading="lazy">
+        <div class="phase-body">
+          <div class="time">1 minuta</div>
+          <div class="name">Wahadło (lekkie swingi)</div>
+          <div class="desc">Delikatne swingi na niskiej wysokości — aktywacja bioder i pośladków.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GŁÓWNY CIRCUIT ═══════ -->
+<section id="circuit" style="background:var(--surface)">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Faza 2 — Główna część</div>
+      <div class="section-title">Circuit · 5 rund</div>
+      <p class="section-desc">8 ćwiczeń jedno po drugim. Krótkie przerwy, maksymalne spalanie. Utrzymuj technikę przez cały czas.</p>
+    </div>
+
+    <div class="timing-bar reveal">
+      <div class="timing-item">
+        <span class="timing-dot work"></span>
+        <span class="t-label">Praca:</span>
+        <span class="t-value">40s</span>
+      </div>
+      <div class="timing-item">
+        <span class="timing-dot rest"></span>
+        <span class="t-label">Odpoczynek:</span>
+        <span class="t-value">20s</span>
+      </div>
+      <div class="timing-item">
+        <span class="timing-dot round"></span>
+        <span class="t-label">Między rundami:</span>
+        <span class="t-value">60s</span>
+      </div>
+      <div class="timing-item">
+        <span class="timing-dot rounds"></span>
+        <span class="t-label">Łącznie rund:</span>
+        <span class="t-value">5</span>
+      </div>
+    </div>
+
+    <div class="exercise-list">
+
+      <!-- 1 — SWING -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">1</span>
+          <img src="https://media0.giphy.com/media/7y223bI2TnoRilynMe/giphy.gif" alt="Kettlebell Swing" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Kettlebell Swing</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">pośladki</span>
+            <span class="muscle-tag">tylny łańcuch</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Napędzaj ruch biodrami, nie ramionami. Kettlebell do wysokości klatki piersiowej. Mocne napięcie pośladków na górze.</div>
+        </div>
+      </div>
+
+      <!-- 2 — GOBLET SQUAT -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">2</span>
+          <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExaWljdXV0ZG12MjIwZmNvazd5aW12YTBjaTBycmNkbG44ZmpzZzB1aiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT8qBj4ERH6ROF9dHq/giphy.gif" alt="Goblet Squat" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Goblet Squat</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">nogi</span>
+            <span class="muscle-tag">pośladki</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Kettlebell trzymaj przy klatce, łokcie między kolanami. Schodź jak najniżej z prostymi plecami.</div>
+        </div>
+      </div>
+
+      <!-- 3 — CLEAN & PRESS LEWA -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">3</span>
+          <img src="https://media1.tenor.com/m/HW0D3XEYTwYAAAAC/overheadpress-shoulderpress.gif" alt="Single Arm Clean & Press" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Clean & Press · Lewa ręka</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">barki</span>
+            <span class="muscle-tag">nogi</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Czyść kettlebell blisko ciała, press pionowo nad głowę. To ćwiczenie daje największy wydatek kaloryczny!</div>
+        </div>
+      </div>
+
+      <!-- 4 — CLEAN & PRESS PRAWA -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">4</span>
+          <img src="https://media1.tenor.com/m/HW0D3XEYTwYAAAAC/overheadpress-shoulderpress.gif" alt="Single Arm Clean & Press" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Clean & Press · Prawa ręka</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">barki</span>
+            <span class="muscle-tag">nogi</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Kontroluj opadanie — faza negatywna jest równie ważna. Utrzymuj napięcie w core przez cały ruch.</div>
+        </div>
+      </div>
+
+      <!-- 5 — BENT-OVER ROW LEWA -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">5</span>
+          <img src="https://media1.tenor.com/m/XehF1R8EzM4AAAAC/dumbbell-row.gif" alt="Bent-Over Row" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Bent-Over Row · Lewa</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">plecy</span>
+            <span class="muscle-tag">biceps</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Stań w rozkroku, pochyl tułów do 45°. Wolną rękę oprzyj o kolano. Ciągnij łokciem do biodra — bez ławeczki!</div>
+        </div>
+      </div>
+
+      <!-- 6 — BENT-OVER ROW PRAWA -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">6</span>
+          <img src="https://media1.tenor.com/m/XehF1R8EzM4AAAAC/dumbbell-row.gif" alt="Bent-Over Row" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Bent-Over Row · Prawa</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">plecy</span>
+            <span class="muscle-tag">biceps</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Utrzymuj płaskie plecy i stabilne biodra. Ściągaj łopatkę na górze ruchu. Kontroluj obie fazy.</div>
+        </div>
+      </div>
+
+      <!-- 7 — SUMO DEADLIFT HIGH PULL -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">7</span>
+          <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExeTZyZmdrMno4dnM2NzVnOXUyZDhldWI1YWl4dHQ1MXhuNGhwYmR6dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eM8gH4xpgD9lM0ymPA/giphy.gif" alt="Sumo Deadlift High Pull" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Sumo Deadlift High Pull</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">nogi</span>
+            <span class="muscle-tag">plecy</span>
+            <span class="muscle-tag">barki</span>
+          </div>
+          <div class="ex-tip">Szeroki rozkrok, ciągnij kettlebell do brody. Łokcie prowadzą ruch i idą wysoko. Nogi inicjują ciąg.</div>
+        </div>
+      </div>
+
+      <!-- 8 — TURKISH GET-UP -->
+      <div class="ex-card reveal">
+        <div class="ex-media">
+          <span class="ex-number">8</span>
+          <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjMycmlqazR0NTYzcnltYjRyczUyc25wdGd2bHR6aTVnaHV4d3JuciZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UnyzzDrTyXMzafVr4n/giphy.gif" alt="Turkish Get-Up" loading="lazy">
+        </div>
+        <div class="ex-body">
+          <div class="ex-header">
+            <div class="ex-name">Turkish Get-Up</div>
+            <div class="ex-time-badge">40s</div>
+          </div>
+          <div class="ex-muscles">
+            <span class="muscle-tag">całe ciało</span>
+            <span class="muscle-tag">stabilizacja</span>
+            <span class="muscle-tag">core</span>
+          </div>
+          <div class="ex-tip">Wolno i kontrolowanie. Zmieniaj stronę co rundę. Jeśli 40s to za mało na pełny TGU — rób pół-TGU do pozycji siedzącej.</div>
+        </div>
+      </div>
+
+    </div><!-- /exercise-list -->
+  </div>
+</section>
+
+<!-- ═══════ WYCISZENIE ═══════ -->
+<section id="cooldown">
+  <div class="container reveal">
+    <div class="section-label">Faza 3</div>
+    <div class="section-title">Wyciszenie</div>
+    <p class="section-desc">3-5 minut na schłodzenie ciała i rozciąganie. Przywróć tętno do normy.</p>
+
+    <div class="phase-grid">
+      <div class="phase-card">
+        <img class="phase-gif" src="https://media0.giphy.com/media/fl5pi4DVBAbEIICGxt/giphy.gif" alt="Wolne Halos" loading="lazy">
+        <div class="phase-body">
+          <div class="time">30s / stronę</div>
+          <div class="name">Wolne Halos</div>
+          <div class="desc">Spokojne okrążenia kettlebell wokół głowy. Rozluźnij barki.</div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <img class="phase-gif" src="https://media2.giphy.com/media/vk3EkIVRsfBuOAJ5G2/giphy.gif" alt="Pozycja 90/90" loading="lazy">
+        <div class="phase-body">
+          <div class="time">1 min / stronę</div>
+          <div class="name">Pozycja 90/90</div>
+          <div class="desc">Rozciąganie bioder — usiądź z nogami zgiętymi pod kątem 90° i pochyl się do przodu.</div>
+        </div>
+      </div>
+      <div class="phase-card">
+        <img class="phase-gif" src="https://i.makeagif.com/media/6-02-2023/UD22Do.gif" alt="Rozciąganie barków" loading="lazy">
+        <div class="phase-body">
+          <div class="time">1 minuta</div>
+          <div class="name">Rozciąganie klatki i barków</div>
+          <div class="desc">Przeplataj ręce za plecami, otwierz klatkę. Oddychaj głęboko.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ PODSUMOWANIE ═══════ -->
+<section class="summary">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Podsumowanie</div>
+      <div class="section-title">Twój trening w liczbach</div>
+      <p class="section-desc" style="margin-bottom:2rem">Wykonuj ten circuit 3-4 razy w tygodniu dla najlepszych rezultatów.</p>
+    </div>
+
+    <div class="summary-grid reveal">
+      <div class="summary-card">
+        <div class="icon">⏱️</div>
+        <div class="s-val">~35 min</div>
+        <div class="s-label">Czas treningu</div>
+      </div>
+      <div class="summary-card">
+        <div class="icon">🔥</div>
+        <div class="s-val">400–550</div>
+        <div class="s-label">Szacowane kcal</div>
+      </div>
+      <div class="summary-card">
+        <div class="icon">🔄</div>
+        <div class="s-val">5 rund</div>
+        <div class="s-label">8 ćwiczeń / runda</div>
+      </div>
+      <div class="summary-card">
+        <div class="icon">🏋️</div>
+        <div class="s-val">1 × 12 kg</div>
+        <div class="s-label">Sprzęt</div>
+      </div>
+    </div>
+
+    <div class="progression reveal">
+      <h3>📈 Plan progresji</h3>
+      <div class="prog-step">
+        <div class="prog-week">Tydzień 1–2</div>
+        <div class="prog-desc">Zacznij od <strong>4 rund</strong> jeśli 5 to za dużo. Skup się na technice.</div>
+      </div>
+      <div class="prog-step">
+        <div class="prog-week">Tydzień 3–4</div>
+        <div class="prog-desc"><strong>5 pełnych rund</strong> z zachowaniem właściwej formy.</div>
+      </div>
+      <div class="prog-step">
+        <div class="prog-week">Tydzień 5+</div>
+        <div class="prog-desc">Zmień proporcje na <strong>45s praca / 15s odpoczynek</strong> lub zwiększ ciężar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Kettlebell Circuit 12kg · Trening Full Body · 2026
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
